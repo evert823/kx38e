@@ -1,8 +1,9 @@
 fastapi
 uvicorn[standard]
-sqlalchemy>=1.4
+sqlalchemy[asyncio]>=1.4
 aiosqlite
 passlib[bcrypt]
 dotenv
 email-validator
 passlib[argon2]
+PyJWT
