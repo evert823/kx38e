@@ -20,5 +20,5 @@ app.add_middleware(
     #pls note cookies strictly necessary for auth require no consent, only transparency
 )
 
-app.include_router(api_router, prefix="/chessvariantnotes/api")
+app.include_router(api_router, prefix="/kx38e_notes/api")
 app.include_router(users_router, prefix="/auth")

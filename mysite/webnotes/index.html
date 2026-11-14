@@ -11,8 +11,8 @@
 <body>
   <div id="authArea"></div>
 
-  <h1>Welcome to vps1.mcs2web.com/chessvariantnotes</h1>
-  <p>Here you can register as user and then post your notes about chess variants</p>
+  <h1>Welcome to vps1.mcs2web.com/webnotes</h1>
+  <p>Here you can register as user and then post your notes</p>
 
   <label for="textInput">Text:</label>
   <input id="textInput" type="text" placeholder="Enter text">
@@ -33,7 +33,7 @@
         const out = document.getElementById('apiResponse');
         out.textContent = 'Loading...';
         try {
-          const res = await fetch('/chessvariantnotes/api/tryhelloworld', {
+          const res = await fetch('/kx38e_notes/api/tryhelloworld', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ text: text })

@@ -6,7 +6,7 @@ Restart the FastAPI server
 Delete cookies from browser
 
 # Visit page
-https://vps1.mcs2web.com/chessvariantnotes/
+https://vps1.mcs2web.com/webnotes/
 
 
 # Register

@@ -38,20 +38,20 @@ export async function renderAuthArea(containerId = 'authArea') {
       await renderAuthArea(containerId);
     });
     document.getElementById('resetBtn').addEventListener('click', () => {
-      window.location.href = '/chessvariantnotes/requestresetpassword.html';
+      window.location.href = '/webnotes/requestresetpassword.html';
     });
     document.getElementById('changeUsernameBtn').addEventListener('click', () => {
-      window.location.href = '/chessvariantnotes/changeusername.html';
+      window.location.href = '/webnotes/changeusername.html';
     });
     document.getElementById('requestDeleteBtn').addEventListener('click', () => {
-      window.location.href = '/chessvariantnotes/requestdeleteaccount.html';
+      window.location.href = '/webnotes/requestdeleteaccount.html';
     });
   } else {
     statusEl.textContent = 'Not logged in';
     actionsEl.innerHTML = `<button id="loginBtn">Login</button> <button id="signupBtn" style="margin-left:6px">Sign up</button> <button id="resetBtn" style="margin-left:6px">Reset password</button> <button id="requestDeleteBtn" style="margin-left:6px">Request account deletion</button>`;
-    document.getElementById('loginBtn').addEventListener('click', () => { window.location.href = '/chessvariantnotes/login.html'; });
-    document.getElementById('signupBtn').addEventListener('click', () => { window.location.href = '/chessvariantnotes/register.html'; });
-    document.getElementById('resetBtn').addEventListener('click', () => { window.location.href = '/chessvariantnotes/requestresetpassword.html'; });
-    document.getElementById('requestDeleteBtn').addEventListener('click', () => { window.location.href = '/chessvariantnotes/requestdeleteaccount.html'; });
+    document.getElementById('loginBtn').addEventListener('click', () => { window.location.href = '/webnotes/login.html'; });
+    document.getElementById('signupBtn').addEventListener('click', () => { window.location.href = '/webnotes/register.html'; });
+    document.getElementById('resetBtn').addEventListener('click', () => { window.location.href = '/webnotes/requestresetpassword.html'; });
+    document.getElementById('requestDeleteBtn').addEventListener('click', () => { window.location.href = '/webnotes/requestdeleteaccount.html'; });
   }
 }
