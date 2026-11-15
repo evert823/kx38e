@@ -5,10 +5,10 @@
 - subdomain               | in this repo vps1
 - choose html folder name | in this repo webnotes
 - choose portnumber       | in this repo 8517
+  (in 8000–9999 or 10000–19999 range)
 - your internet-facing Ubuntu server (VPS)
 - DNS A-record pointing to IP-address of the VPS
 - Apache redirect vps1.mcs2web.com --> /var/www/dev/mysite
-  (in 8000–9999 or 10000–19999 range)
 
 1.
 Create folder /var/www/dev/mysite/webnotes/
