@@ -22,7 +22,7 @@ export function initRequestResetPassword({ formId, emailId, buttonId, messageId 
     msg.textContent = "Sending...";
 
     try {
-      await fetch('/auth/requestresetpassword', {
+      await fetch('/kx38e/auth/requestresetpassword', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),

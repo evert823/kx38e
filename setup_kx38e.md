@@ -36,8 +36,8 @@ inside <VirtualHost>, added lines:
     ProxyPass "/kx38e_notes/api/" "http://127.0.0.1:8517/kx38e_notes/api/"
     ProxyPassReverse "/kx38e_notes/api/" "http://127.0.0.1:8517/kx38e_notes/api/"
 
-    ProxyPass "/auth" "http://127.0.0.1:8517/auth"
-    ProxyPassReverse "/auth" "http://127.0.0.1:8517/auth"
+    ProxyPass "/kx38e/auth" "http://127.0.0.1:8517/kx38e/auth"
+    ProxyPassReverse "/kx38e/auth" "http://127.0.0.1:8517/kx38e/auth"
 
 sudo systemctl reload apache2
 
@@ -47,8 +47,8 @@ inside <VirtualHost *:443>, added lines:
     ProxyPass "/kx38e_notes/api/" "http://127.0.0.1:8517/kx38e_notes/api/"
     ProxyPassReverse "/kx38e_notes/api/" "http://127.0.0.1:8517/kx38e_notes/api/"
 
-    ProxyPass "/auth" "http://127.0.0.1:8517/auth"
-    ProxyPassReverse "/auth" "http://127.0.0.1:8517/auth"
+    ProxyPass "/kx38e/auth" "http://127.0.0.1:8517/kx38e/auth"
+    ProxyPassReverse "/kx38e/auth" "http://127.0.0.1:8517/kx38e/auth"
 
 Do the same under <VirtualHost *:80>
 

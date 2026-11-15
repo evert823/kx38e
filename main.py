@@ -21,4 +21,4 @@ app.add_middleware(
 )
 
 app.include_router(api_router, prefix="/kx38e_notes/api")
-app.include_router(users_router, prefix="/auth")
+app.include_router(users_router, prefix="/kx38e/auth")
