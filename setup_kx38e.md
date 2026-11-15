@@ -36,21 +36,21 @@ inside <VirtualHost>, added lines:
     ProxyPass "/kx38e_notes/api/" "http://127.0.0.1:8517/kx38e_notes/api/"
     ProxyPassReverse "/kx38e_notes/api/" "http://127.0.0.1:8517/kx38e_notes/api/"
 
-/etc/apache2/sites-available/mysite-le-ssl.conf
-    ProxyPass "/kx38e_notes/api/" "http://127.0.0.1:8517/kx38e_notes/api/"
-    ProxyPassReverse "/kx38e_notes/api/" "http://127.0.0.1:8517/kx38e_notes/api/"
+    ProxyPass "/auth" "http://127.0.0.1:8517/auth"
+    ProxyPassReverse "/auth" "http://127.0.0.1:8517/auth"
 
 sudo systemctl reload apache2
 
 5a.
-/etc/apache2/sites-available/mysite.conf
-inside <VirtualHost>, added lines:
+/etc/apache2/sites-available/mysite-le-ssl.conf
+inside <VirtualHost *:443>, added lines:
+    ProxyPass "/kx38e_notes/api/" "http://127.0.0.1:8517/kx38e_notes/api/"
+    ProxyPassReverse "/kx38e_notes/api/" "http://127.0.0.1:8517/kx38e_notes/api/"
+
     ProxyPass "/auth" "http://127.0.0.1:8517/auth"
     ProxyPassReverse "/auth" "http://127.0.0.1:8517/auth"
 
-/etc/apache2/sites-available/mysite-le-ssl.conf
-    ProxyPass "/auth" "http://127.0.0.1:8517/auth"
-    ProxyPassReverse "/auth" "http://127.0.0.1:8517/auth"
+Do the same under <VirtualHost *:80>
 
 sudo systemctl reload apache2
 
