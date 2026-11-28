@@ -1,9 +1,10 @@
 from fastapi import APIRouter
-from app.models.text_input import TextInput
-from app.services.hello_world_service import try_helloworld
+from app.models.request.text_input import TextInput
+from app.models.request.userid_input import UserIDInput
+from app.services.manage_notes_service import fetch_existing_notes
 
 router = APIRouter()
 
-@router.post("/tryhelloworld")
-def receive_text(input: TextInput):
-    return try_helloworld(input)
+@router.post("/fetchexistingnotes")
+def fetch_notes(input: UserIDInput):
+    return fetch_existing_notes(input)

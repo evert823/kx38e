@@ -16,7 +16,7 @@
 
   <label for="textInput">Text:</label>
   <input id="textInput" type="text" placeholder="Enter text">
-  <button id="tryHWBtn">Try Hello World (API)</button>
+  <button id="tryHWBtn">Try Fetch Notes (API)</button>
 
   <!-- response will be shown here instead of alert -->
   <div id="apiResponse"></div>
@@ -29,14 +29,14 @@
       await renderAuthArea();
 
       document.getElementById('tryHWBtn').addEventListener('click', async () => {
-        const text = document.getElementById('textInput').value;
+        const user_id = document.getElementById('textInput').value;
         const out = document.getElementById('apiResponse');
         out.textContent = 'Loading...';
         try {
-          const res = await fetch('/kx38e_notes/api/tryhelloworld', {
+          const res = await fetch('/kx38e_notes/api/fetchexistingnotes', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text: text })
+            body: JSON.stringify({ user_id: user_id })
           });
 
           const contentType = res.headers.get('content-type') || '';
