@@ -29,14 +29,12 @@
       await renderAuthArea();
 
       document.getElementById('tryHWBtn').addEventListener('click', async () => {
-        const user_id = document.getElementById('textInput').value;
         const out = document.getElementById('apiResponse');
         out.textContent = 'Loading...';
         try {
           const res = await fetch('/kx38e_notes/api/fetchexistingnotes', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ user_id: user_id })
+            credentials: 'include'
           });
 
           const contentType = res.headers.get('content-type') || '';
