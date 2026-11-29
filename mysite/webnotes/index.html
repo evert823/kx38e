@@ -14,62 +14,40 @@
   <h1>Welcome to vps1.mcs2web.com/webnotes</h1>
   <p>Here you can register as user and then post your notes</p>
 
-  <label for="textInput">Text:</label>
-  <input id="textInput" type="text" placeholder="Enter text">
-  <button id="tryHWBtn">Try Fetch Notes (API)</button>
+  <p id="notesStatus" role="status"></p>
 
-  <!-- response will be shown here instead of alert -->
-  <div id="apiResponse"></div>
+  <section id="notesSection" hidden aria-labelledby="notesHeading">
+    <h2 id="notesHeading"></h2>
+    <div id="notesList"></div>
+  </section>
 
   <script type="module">
-    // import path relative to this file; adjust if your JS is served from a different URL
     import { renderAuthArea } from './js/auth.js';
+    import { loadNotes } from './js/managenotes.js';
 
     document.addEventListener('DOMContentLoaded', async () => {
-      await renderAuthArea();
+      const user = await renderAuthArea();
+      const status = document.getElementById('notesStatus');
+      const section = document.getElementById('notesSection');
 
-      document.getElementById('tryHWBtn').addEventListener('click', async () => {
-        const out = document.getElementById('apiResponse');
-        out.textContent = 'Loading...';
-        try {
-          const res = await fetch('/kx38e_notes/api/fetchexistingnotes', {
-            method: 'POST',
-            credentials: 'include'
-          });
+      if (!user) {
+        status.textContent = 'Log in to view your notes.';
+        return;
+      }
 
-          const contentType = res.headers.get('content-type') || '';
-          let data = null;
-          if (contentType.includes('application/json')) {
-            data = await res.json().catch(() => null);
-          } else {
-            data = await res.text().catch(() => null);
-          }
+      section.hidden = false;
+      status.textContent = 'Loading notes...';
 
-          if (res.ok) {
-            if (data && typeof data.count === 'number') {
-              out.textContent = `Notes: ${data.count}`;
-            } else {
-              out.textContent = 'Unexpected response: note count is unavailable.';
-            }
-          } else {
-            let msg = '';
-            if (data) {
-              if (typeof data === 'string') msg = data;
-              else if (data.detail) msg = data.detail;
-              else msg = JSON.stringify(data, null, 2);
-            } else {
-              msg = 'HTTP ' + res.status;
-            }
-            out.textContent = 'Error: ' + msg;
-          }
-
-          console.log('API response', res.status, data);
-        } catch (err) {
-          console.error(err);
-          out.textContent = 'Request failed: ' + err.message;
-        }
-      });
+      try {
+        const count = await loadNotes(document.getElementById('notesList'));
+        document.getElementById('notesHeading').textContent = `Your notes (${count})`;
+        status.textContent = '';
+      } catch (error) {
+        console.error('Could not load notes:', error);
+        status.textContent = 'Could not load your notes. Please try again.';
+      }
     });
   </script>
+
 </body>
 </html>

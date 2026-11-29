@@ -19,7 +19,7 @@ export async function logout() {
 
 export async function renderAuthArea(containerId = 'authArea') {
   const container = document.getElementById(containerId);
-  if (!container) return;
+  if (!container) return null;
   const statusEl = document.createElement('span');
   statusEl.id = 'authStatus';
   const actionsEl = document.createElement('span');
@@ -54,4 +54,5 @@ export async function renderAuthArea(containerId = 'authArea') {
     document.getElementById('resetBtn').addEventListener('click', () => { window.location.href = '/webnotes/requestresetpassword.html'; });
     document.getElementById('requestDeleteBtn').addEventListener('click', () => { window.location.href = '/webnotes/requestdeleteaccount.html'; });
   }
+  return user;
 }
