@@ -9,3 +9,26 @@
   padding: 8px;
   margin-top: 10px;
 }
+#notesList {
+  width: 100%;
+}
+
+.note-item {
+  width: 76%;
+  max-width: 70rem;
+  margin: 0 auto 1.25rem;
+}
+
+#notesList .note-item textarea {
+  display: block;
+  width: 100%;
+  min-height: 10rem;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+@media (max-width: 600px) {
+  .note-item {
+    width: 90%;
+  }
+}
