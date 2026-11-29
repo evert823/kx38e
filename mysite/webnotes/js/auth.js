@@ -13,8 +13,16 @@ function escapeHtml(s) {
 }
 
 export async function logout() {
+  const response = await fetch('/kx38e/auth/logout', {
+    method: 'POST',
+    credentials: 'include',
+  });
+
+  if (!response.ok) {
+    throw new Error(`Logout failed (${response.status}).`);
+  }
+
   localStorage.removeItem('userId');
-  try { await fetch('/kx38e/auth/logout', { method: 'POST', credentials: 'include' }); } catch {}
 }
 
 export async function renderAuthArea(containerId = 'authArea') {
@@ -34,8 +42,12 @@ export async function renderAuthArea(containerId = 'authArea') {
     statusEl.textContent = `Logged in as ${escapeHtml(user.username || user.email || user.id)}`;
     actionsEl.innerHTML = `<button id="logoutBtn">Logout</button> <button id="resetBtn" style="margin-left:6px">Reset password</button> <button id="changeUsernameBtn" style="margin-left:6px">Change username</button> <button id="requestDeleteBtn" style="margin-left:6px">Request account deletion</button>`;
     document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await logout();
-      await renderAuthArea(containerId);
+      try {
+        await logout();
+        window.location.replace('/webnotes/index.html');
+      } catch (error) {
+        statusEl.textContent = `Logout failed: ${error.message}`;
+      }
     });
     document.getElementById('resetBtn').addEventListener('click', () => {
       window.location.href = '/webnotes/requestresetpassword.html';

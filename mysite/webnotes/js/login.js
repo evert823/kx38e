@@ -46,8 +46,7 @@ export function initLogin(ids = {}) {
 
             if (res.ok) {
                 if (data && data.id) localStorage.setItem('userId', data.id);
-                msg.textContent = 'Signed in';
-                try { const mod = await import('./auth.js'); await mod.renderAuthArea(); } catch (_) {}
+                window.location.replace('/webnotes/index.html');
             } else {
                 if (res.status === 401) {
                     msg.textContent = 'Invalid username or password.';
