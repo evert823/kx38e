@@ -46,7 +46,11 @@
           }
 
           if (res.ok) {
-            out.textContent = 'Status: ' + res.status + (data ? '\n\n' + (typeof data === 'string' ? data : JSON.stringify(data, null, 2)) : '');
+            if (data && typeof data.count === 'number') {
+              out.textContent = `Notes: ${data.count}`;
+            } else {
+              out.textContent = 'Unexpected response: note count is unavailable.';
+            }
           } else {
             let msg = '';
             if (data) {
