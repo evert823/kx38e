@@ -7,6 +7,14 @@ from app.models.request.update_note_request import UpdateNoteRequest
 from app.models.user_note import UserNote
 
 
+async def insert_user_note(
+    user_id: str,
+    session: AsyncSession,
+) -> None:
+    note = UserNote(user_id=user_id, content="")
+    session.add(note)
+    await session.commit()
+
 async def update_user_note(
     input: UpdateNoteRequest,
     user_id: str,

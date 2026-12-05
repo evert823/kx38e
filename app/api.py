@@ -9,6 +9,7 @@ from app.services.manage_notes_service import (
     fetch_existing_notes,
     delete_user_note,
     update_user_note,
+    insert_user_note,
 )
 from app.users.router import get_current_user
 
@@ -60,3 +61,14 @@ async def update_note(
         raise HTTPException(status_code=404, detail="Note not found")
 
     return result
+
+@router.post("/notes", status_code=201)
+async def create_note(
+    current_user=Depends(get_current_user),
+    session: AsyncSession = Depends(get_notes_session),
+):
+    if current_user is None:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+
+    await insert_user_note(current_user.id, session)
+    return {"created": True}
