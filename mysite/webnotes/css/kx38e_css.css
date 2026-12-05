@@ -33,6 +33,18 @@
   }
 }
 
+.notes-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.new-note-button {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
 .note-header {
   display: flex;
   align-items: center;
@@ -47,6 +59,7 @@
 }
 
 .copy-note-button,
+.new-note-button,
 .save-note-button,
 .delete-note-button {
   display: inline-flex;

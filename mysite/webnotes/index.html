@@ -17,7 +17,16 @@
   <p id="notesStatus" role="status"></p>
 
   <section id="notesSection" hidden aria-labelledby="notesHeading">
-    <h2 id="notesHeading"></h2>
+    <div class="notes-toolbar">
+      <h2 id="notesHeading"></h2>
+      <button
+        id="createNoteButton"
+        class="new-note-button"
+        type="button"
+        aria-label="Create a new note"
+        title="Create a new note"
+      >+</button>
+    </div>
     <div id="notesList"></div>
   </section>
 
@@ -34,6 +43,31 @@
         status.textContent = 'Log in to view your notes.';
         return;
       }
+
+      const createButton = document.getElementById('createNoteButton');
+
+      createButton.addEventListener('click', async () => {
+        createButton.disabled = true;
+        status.textContent = 'Creating note...';
+
+        try {
+          const response = await fetch('/kx38e_notes/api/notes', {
+            method: 'POST',
+            credentials: 'include',
+          });
+          const data = await response.json().catch(() => null);
+
+          if (!response.ok) {
+            throw new Error(data?.detail || `Could not create note (${response.status}).`);
+          }
+
+          window.location.reload();
+        } catch (error) {
+          console.error('Could not create note:', error);
+          status.textContent = error instanceof Error ? error.message : 'Could not create note.';
+          createButton.disabled = false;
+        }
+      });
 
       section.hidden = false;
       status.textContent = 'Loading notes...';
