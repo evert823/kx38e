@@ -1,10 +1,31 @@
-from sqlalchemy import select, delete
+from sqlalchemy import select, delete, update, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.request.userid_input import UserIDInput
 from app.models.request.delete_note_request import DeleteNoteRequest
+from app.models.request.update_note_request import UpdateNoteRequest
 from app.models.user_note import UserNote
 
+
+async def update_user_note(
+    input: UpdateNoteRequest,
+    user_id: str,
+    session: AsyncSession,
+) -> dict:
+    result = await session.execute(
+        update(UserNote)
+        .where(
+            UserNote.id == input.user_note_id,
+            UserNote.user_id == user_id,
+        )
+        .values(
+            content=input.modified_content,
+            updated_at=func.now(),
+        )
+    )
+    await session.commit()
+
+    return {"updated": result.rowcount == 1}
 
 async def delete_user_note(
     input: DeleteNoteRequest,
