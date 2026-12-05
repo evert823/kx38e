@@ -40,7 +40,14 @@
   margin-bottom: 0.35rem;
 }
 
-.copy-note-button {
+.note-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.copy-note-button,
+.delete-note-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -50,7 +57,8 @@
   cursor: pointer;
 }
 
-.copy-note-button svg {
+.copy-note-button svg,
+.delete-note-button svg {
   width: 100%;
   height: 100%;
   fill: none;
