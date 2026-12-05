@@ -3,7 +3,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_notes_session
 from app.models.request.userid_input import UserIDInput
-from app.services.manage_notes_service import fetch_existing_notes
+from app.models.request.delete_note_request import DeleteNoteRequest
+from app.services.manage_notes_service import (
+    fetch_existing_notes,
+    delete_user_note,
+)
 from app.users.router import get_current_user
 
 router = APIRouter()
@@ -18,3 +22,23 @@ async def fetch_notes(
 
     user_input = UserIDInput(user_id=current_user.id)
     return await fetch_existing_notes(user_input, session)
+
+@router.delete("/notes/{note_id}")
+async def delete_note(
+    note_id: str,
+    current_user=Depends(get_current_user),
+    session: AsyncSession = Depends(get_notes_session),
+):
+    if current_user is None:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+
+    result = await delete_user_note(
+        DeleteNoteRequest(user_note_id=note_id),
+        current_user.id,
+        session,
+    )
+
+    if not result["deleted"]:
+        raise HTTPException(status_code=404, detail="Note not found")
+
+    return result

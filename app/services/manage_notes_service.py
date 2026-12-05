@@ -1,8 +1,25 @@
-from sqlalchemy import select
+from sqlalchemy import select, delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.request.userid_input import UserIDInput
+from app.models.request.delete_note_request import DeleteNoteRequest
 from app.models.user_note import UserNote
+
+
+async def delete_user_note(
+    input: DeleteNoteRequest,
+    user_id: str,
+    session: AsyncSession,
+) -> dict:
+    result = await session.execute(
+        delete(UserNote).where(
+            UserNote.id == input.user_note_id,
+            UserNote.user_id == user_id,
+        )
+    )
+    await session.commit()
+
+    return {"deleted": result.rowcount == 1}
 
 
 async def fetch_existing_notes(
