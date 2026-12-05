@@ -14,3 +14,10 @@ INSERT INTO notes (id, user_id, content) VALUES
     '38565f30-ed24-4f5c-a8d7-ed405ea11f5b',
     '“ghost laborers” from Kenya and the Philippines, paid a few dollars an hour to label and filter the data from which a model in Silicon Valley learns—the plantation economics of the chatbot age'
 );
+INSERT INTO notes (id, user_id, content) VALUES
+(
+    'aafc1a21-e7d7-42d7-82a2-125703f4a004',
+    '38565f30-ed24-4f5c-a8d7-ed405ea11f5b',
+    'I am reading "Liberalism and its discontents" by Francis Fukuyama. It defends liberalism but it excoriates libertarianism for being too dogmatic and absolutist in their rejection of any whatsoever state control.'
+)
+;
