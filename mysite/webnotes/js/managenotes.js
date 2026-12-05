@@ -63,8 +63,6 @@ export function renderNote(note) {
   deleteButton.append(deleteIcon);
 
   deleteButton.addEventListener('click', async () => {
-    if (!window.confirm('Delete this note?')) return;
-
     deleteButton.disabled = true;
 
     try {
