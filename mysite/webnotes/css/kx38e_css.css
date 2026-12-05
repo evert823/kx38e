@@ -27,17 +27,13 @@
   resize: vertical;
 }
 
-@media (max-width: 600px) {
-  .note-item {
-    width: 90%;
-  }
-}
-
 .notes-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.35rem;
+  width: 76%;
+  max-width: 70rem;
+  margin: 0 auto 0.35rem;
 }
 
 .new-note-button {
@@ -86,4 +82,11 @@
 .copy-status {
   min-height: 1.25em;
   font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .note-item,
+  .notes-toolbar {
+    width: 90%;
+  }
 }
