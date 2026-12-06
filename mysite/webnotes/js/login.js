@@ -24,7 +24,9 @@ export function initLogin(ids = {}) {
         return;
     }
 
-    btn.addEventListener('click', async () => {
+    formEl.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
         msg.textContent = '';
         btn.disabled = true;
         try {
