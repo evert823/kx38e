@@ -15,10 +15,12 @@
 
   <form id="loginForm">
     <label for="userInput">Email or Username</label><br>
-    <input id="userInput" type="text" required /><br><br>
+    <input id="userInput" name="username"
+    type="text" autocomplete="username" required /><br><br>
 
     <label for="passwordInput">Password</label><br>
-    <input id="passwordInput" type="password" required minlength="8" /><br><br>
+    <input id="passwordInput" name="password"
+    type="password" autocomplete="current-password" required minlength="8" /><br><br>
 
     <button id="loginBtn" type="submit">Sign in</button>
   </form>
