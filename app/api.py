@@ -5,6 +5,7 @@ from app.db import get_notes_session
 from app.models.request.userid_input import UserIDInput
 from app.models.request.delete_note_request import DeleteNoteRequest
 from app.models.request.update_note_request import UpdateNoteRequest
+from app.models.response.visitor_details_response import VisitorDetailsResponse
 from app.services.manage_notes_service import (
     fetch_existing_notes,
     delete_user_note,
@@ -12,7 +13,7 @@ from app.services.manage_notes_service import (
     insert_user_note,
 )
 from app.users.router import get_current_user
-from app.services.visitor_details_service import get_visitor_ip
+from app.services.visitor_details_service import get_visitor_details
 
 router = APIRouter()
 
@@ -74,9 +75,9 @@ async def create_note(
     await insert_user_note(current_user.id, session)
     return {"created": True}
 
-@router.get("/visitordetails")
+@router.get("/visitordetails", response_model=VisitorDetailsResponse)
 async def get_visitordetails(request: Request):
-    ip = get_visitor_ip(request)
-    if ip is None:
+    details = get_visitor_details(request)
+    if details["ip"] is None:
         raise HTTPException(status_code=503, detail="Visitor IP is unavailable")
-    return {"ip": ip}
+    return details

@@ -1,27 +1,25 @@
 const output = document.getElementById('visitorDetails');
 
-async function loadVisitorIp() {
+async function loadVisitorDetails() {
   if (!output) {
-    throw new Error('Visitor details textbox was not found.');
+    console.error('Visitor details textbox was not found.');
+    return;
   }
 
   try {
     const response = await fetch('/kx38e_notes/api/visitordetails');
 
     if (!response.ok) {
-      throw new Error(`Could not load visitor IP (HTTP ${response.status}).`);
+      throw new Error(`Could not load visitor details (HTTP ${response.status}).`);
     }
 
     const data = await response.json();
-    if (typeof data.ip !== 'string') {
-      throw new Error('The server returned an invalid visitor IP.');
-    }
 
-    output.value = data.ip;
+    output.value = JSON.stringify(data, null, 2);
   } catch (error) {
-    console.error('Could not load visitor IP:', error);
-    if (output) output.value = 'Could not load visitor IP.';
+    console.error('Could not load visitor details:', error);
+    output.value = 'Could not load visitor details.';
   }
 }
 
-loadVisitorIp();
+loadVisitorDetails();
