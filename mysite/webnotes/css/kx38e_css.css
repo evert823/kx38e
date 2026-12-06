@@ -27,6 +27,13 @@
   resize: vertical;
 }
 
+#notesList .note-item #visitorDetails {
+  height: 75vh;
+  min-height: 75vh;
+  max-height: 80vh;
+  resize: vertical;
+}
+
 .notes-toolbar {
   display: flex;
   align-items: center;

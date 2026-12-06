@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_notes_session
@@ -12,6 +12,7 @@ from app.services.manage_notes_service import (
     insert_user_note,
 )
 from app.users.router import get_current_user
+from app.services.visitor_details_service import get_visitor_ip
 
 router = APIRouter()
 
@@ -72,3 +73,10 @@ async def create_note(
 
     await insert_user_note(current_user.id, session)
     return {"created": True}
+
+@router.get("/visitordetails")
+async def get_visitordetails(request: Request):
+    ip = get_visitor_ip(request)
+    if ip is None:
+        raise HTTPException(status_code=503, detail="Visitor IP is unavailable")
+    return {"ip": ip}
