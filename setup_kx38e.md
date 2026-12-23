@@ -65,5 +65,7 @@ pip install -r requirements.txt
 nohup uvicorn main:app --host 127.0.0.1 --port 8517 &
 disown
 
-
+8.
+Bring it under systemd services
+To describe how to do that is not in scope of this repo
 
