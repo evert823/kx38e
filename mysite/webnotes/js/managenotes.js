@@ -1,6 +1,8 @@
+import { decryptText, encryptText } from './note-crypto.js';
 export function renderNote(note) {
   const container = document.createElement('article');
   container.className = 'note-item';
+  container.dataset.noteId = String(note.id);
 
   const header = document.createElement('div');
   header.className = 'note-header';
@@ -84,6 +86,164 @@ export function renderNote(note) {
     }
   });
 
+  // Encryption button BEGIN
+  const encryptionButton = document.createElement('button');
+  encryptionButton.type = 'button';
+  encryptionButton.className = 'add-encryption-button';
+  encryptionButton.setAttribute('aria-label', 'Add encryption');
+  encryptionButton.title = 'Add encryption';
+  const encryptionIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  encryptionIcon.setAttribute('viewBox', '0 0 24 24');
+  encryptionIcon.setAttribute('aria-hidden', 'true');
+  const encryptionPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  encryptionPath.setAttribute(
+    'd',
+    'M14 10a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z M13 13l8 8m-4-4 2-2m-5-1 2-2',
+  );
+  encryptionIcon.append(encryptionPath);
+  encryptionButton.append(encryptionIcon);
+  encryptionButton.setAttribute('aria-haspopup', 'dialog');
+
+  const encryptionDialog = document.createElement('dialog');
+  encryptionDialog.className = 'note-encryption-dialog';
+  encryptionDialog.dataset.noteId = String(note.id);
+  encryptionDialog.setAttribute('aria-labelledby', `encryption-title-${note.id}`);
+
+  const dialogTitle = document.createElement('h3');
+  dialogTitle.id = `encryption-title-${note.id}`;
+  dialogTitle.textContent = 'Note encryption';
+
+  const keyRow = document.createElement('div');
+  keyRow.className = 'note-encryption-key-row';
+
+  const keyLabel = document.createElement('label');
+  keyLabel.className = 'note-encryption-key-label';
+  keyLabel.htmlFor = `encryption-key-${note.id}`;
+  keyLabel.textContent = 'Encryption key';
+
+  const keyInputWrapper = document.createElement('div');
+  keyInputWrapper.className = 'note-encryption-input-wrapper';
+
+  const keyInput = document.createElement('input');
+  keyInput.id = `encryption-key-${note.id}`;
+
+  //keyInput.type = 'password'; --> triggers browser key manager
+  keyInput.type = 'text';
+  keyInput.autocomplete = 'off';
+  keyInput.spellcheck = false;
+
+  const keyVisibilityButton = document.createElement('button');
+  keyVisibilityButton.type = 'button';
+  keyVisibilityButton.className = 'note-encryption-visibility-button';
+  keyVisibilityButton.setAttribute('aria-label', 'Show encryption key');
+  keyVisibilityButton.setAttribute('aria-pressed', 'false');
+  keyVisibilityButton.title = 'Show encryption key';
+
+  const eyeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  eyeIcon.setAttribute('viewBox', '0 0 24 24');
+  eyeIcon.setAttribute('aria-hidden', 'true');
+
+  const eyePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  const openEyePath =
+    'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z';
+  const crossedEyePath =
+    'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7ZM4 4l16 16';
+
+  eyePath.setAttribute('d', openEyePath);
+  eyeIcon.append(eyePath);
+  keyVisibilityButton.append(eyeIcon);
+
+  let keyVisible = false;
+  keyVisibilityButton.addEventListener('click', () => {
+    keyVisible = !keyVisible;
+    const actionLabel = keyVisible ? 'Hide' : 'Show';
+
+    keyInput.classList.toggle('is-visible', keyVisible);
+    keyVisibilityButton.setAttribute('aria-label', `${actionLabel} encryption key`);
+    keyVisibilityButton.setAttribute('aria-pressed', String(keyVisible));
+    keyVisibilityButton.title = `${actionLabel} encryption key`;
+    eyePath.setAttribute('d', keyVisible ? crossedEyePath : openEyePath);
+  });
+
+  keyInputWrapper.append(keyInput, keyVisibilityButton);
+  keyRow.append(keyLabel, keyInputWrapper);
+
+  const encryptionStatus = document.createElement('span');
+  encryptionStatus.textContent = '';
+  encryptionStatus.className = 'copy-status';
+  encryptionStatus.setAttribute('role', 'status');
+  encryptionStatus.setAttribute('aria-live', 'polite');
+
+  const dialogActions = document.createElement('div');
+  dialogActions.className = 'note-encryption-dialog-actions';
+
+  const encryptButton = document.createElement('button');
+  encryptButton.type = 'button';
+  encryptButton.textContent = 'Encrypt';
+
+  const decryptButton = document.createElement('button');
+  decryptButton.type = 'button';
+  decryptButton.textContent = 'Decrypt';
+
+  const cancelButton = document.createElement('button');
+  cancelButton.type = 'button';
+  cancelButton.textContent = 'Cancel';
+  cancelButton.addEventListener('click', () => encryptionDialog.close());
+
+  let cryptoOperationInProgress = false;
+
+  encryptionDialog.addEventListener('cancel', event => {
+    if (cryptoOperationInProgress) {
+      event.preventDefault();
+    }
+  });
+
+  async function runNoteCrypto(operation, action) {
+    cryptoOperationInProgress = true;
+    encryptButton.disabled = true;
+    decryptButton.disabled = true;
+    cancelButton.disabled = true;
+    keyInput.disabled = true;
+    keyVisibilityButton.disabled = true;
+    encryptionStatus.textContent = '';
+
+    try {
+      const transformedText = await operation(textarea.value, keyInput.value);
+      textarea.value = transformedText;
+      noteActionStatus.textContent =
+        `Note ${action === 'encrypt' ? 'encrypted' : 'decrypted'}. Click Save to store the change.`;
+      encryptionDialog.close();
+    } catch (error) {
+      console.error(`Could not ${action} note:`, error);
+      encryptionStatus.textContent =
+        error instanceof Error ? error.message : `Could not ${action} note.`;
+    } finally {
+      cryptoOperationInProgress = false;
+      encryptButton.disabled = false;
+      decryptButton.disabled = false;
+      cancelButton.disabled = false;
+      keyInput.disabled = false;
+      keyVisibilityButton.disabled = false;
+    }
+  }
+
+  encryptButton.addEventListener('click', async () => {
+    await runNoteCrypto(encryptText, 'encrypt');
+  });
+
+  decryptButton.addEventListener('click', async () => {
+    await runNoteCrypto(decryptText, 'decrypt');
+  });
+
+  dialogActions.append(encryptButton, decryptButton, cancelButton);
+  encryptionDialog.append(dialogTitle, keyRow, encryptionStatus, dialogActions);
+
+  encryptionButton.addEventListener('click', () => {
+    encryptionDialog.showModal();
+    keyInput.focus();
+  });
+  // Encryption button END
+
   const saveButton = document.createElement('button');
   saveButton.type = 'button';
   saveButton.className = 'save-note-button';
@@ -130,9 +290,9 @@ export function renderNote(note) {
     }
   });
 
-  actions.append(copyButton, saveButton, deleteButton);
+  actions.append(copyButton, saveButton, encryptionButton, deleteButton);
   header.append(label, actions);
-  container.append(header, textarea, noteActionStatus);
+  container.append(header, textarea, noteActionStatus, encryptionDialog);
   return container;
 }
 
