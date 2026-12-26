@@ -1,3 +1,4 @@
+import { decryptText, encryptText } from './note-crypto.js';
 export function renderNote(note) {
   const container = document.createElement('article');
   container.className = 'note-item';
@@ -167,28 +168,75 @@ export function renderNote(note) {
   keyInputWrapper.append(keyInput, keyVisibilityButton);
   keyRow.append(keyLabel, keyInputWrapper);
 
+  const encryptionStatus = document.createElement('span');
+  encryptionStatus.textContent = '';
+  encryptionStatus.className = 'copy-status';
+  encryptionStatus.setAttribute('role', 'status');
+  encryptionStatus.setAttribute('aria-live', 'polite');
+
   const dialogActions = document.createElement('div');
   dialogActions.className = 'note-encryption-dialog-actions';
 
   const encryptButton = document.createElement('button');
   encryptButton.type = 'button';
   encryptButton.textContent = 'Encrypt';
-  encryptButton.disabled = true;
-  encryptButton.title = 'Not available yet';
 
   const decryptButton = document.createElement('button');
   decryptButton.type = 'button';
   decryptButton.textContent = 'Decrypt';
-  decryptButton.disabled = true;
-  decryptButton.title = 'Not available yet';
 
   const cancelButton = document.createElement('button');
   cancelButton.type = 'button';
   cancelButton.textContent = 'Cancel';
   cancelButton.addEventListener('click', () => encryptionDialog.close());
 
+  let cryptoOperationInProgress = false;
+
+  encryptionDialog.addEventListener('cancel', event => {
+    if (cryptoOperationInProgress) {
+      event.preventDefault();
+    }
+  });
+
+  async function runNoteCrypto(operation, action) {
+    cryptoOperationInProgress = true;
+    encryptButton.disabled = true;
+    decryptButton.disabled = true;
+    cancelButton.disabled = true;
+    keyInput.disabled = true;
+    keyVisibilityButton.disabled = true;
+    encryptionStatus.textContent = '';
+
+    try {
+      const transformedText = await operation(textarea.value, keyInput.value);
+      textarea.value = transformedText;
+      noteActionStatus.textContent =
+        `Note ${action === 'encrypt' ? 'encrypted' : 'decrypted'}. Click Save to store the change.`;
+      encryptionDialog.close();
+    } catch (error) {
+      console.error(`Could not ${action} note:`, error);
+      encryptionStatus.textContent =
+        error instanceof Error ? error.message : `Could not ${action} note.`;
+    } finally {
+      cryptoOperationInProgress = false;
+      encryptButton.disabled = false;
+      decryptButton.disabled = false;
+      cancelButton.disabled = false;
+      keyInput.disabled = false;
+      keyVisibilityButton.disabled = false;
+    }
+  }
+
+  encryptButton.addEventListener('click', async () => {
+    await runNoteCrypto(encryptText, 'encrypt');
+  });
+
+  decryptButton.addEventListener('click', async () => {
+    await runNoteCrypto(decryptText, 'decrypt');
+  });
+
   dialogActions.append(encryptButton, decryptButton, cancelButton);
-  encryptionDialog.append(dialogTitle, keyRow, dialogActions);
+  encryptionDialog.append(dialogTitle, keyRow, encryptionStatus, dialogActions);
 
   encryptionButton.addEventListener('click', () => {
     encryptionDialog.showModal();
