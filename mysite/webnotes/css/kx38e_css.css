@@ -64,6 +64,7 @@
 .copy-note-button,
 .new-note-button,
 .save-note-button,
+.add-encryption-button,
 .delete-note-button {
   display: inline-flex;
   align-items: center;
@@ -76,7 +77,9 @@
 
 .copy-note-button svg,
 .save-note-button svg,
-.delete-note-button svg {
+.add-encryption-button svg,
+.delete-note-button svg,
+.note-encryption-visibility-button svg {
   width: 100%;
   height: 100%;
   fill: none;
@@ -89,6 +92,68 @@
 .copy-status {
   min-height: 1.25em;
   font-size: 0.85rem;
+}
+
+.note-encryption-dialog {
+  box-sizing: border-box;
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  border: 1px solid #aaa;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.note-encryption-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.note-encryption-key-row {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.note-encryption-key-label {
+  display: block;
+}
+
+.note-encryption-input-wrapper {
+  position: relative;
+}
+
+.note-encryption-input-wrapper input {
+  box-sizing: border-box;
+  width: 100%;
+  padding-right: 2.75rem;
+  -webkit-text-security: disc;
+}
+
+.note-encryption-input-wrapper input.is-visible {
+  -webkit-text-security: none;
+}
+
+.note-encryption-visibility-button {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.3rem;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.note-encryption-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
 @media (max-width: 600px) {
