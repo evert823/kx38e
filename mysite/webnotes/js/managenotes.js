@@ -113,6 +113,10 @@ export function renderNote(note) {
   dialogTitle.id = `encryption-title-${note.id}`;
   dialogTitle.textContent = 'Note encryption';
 
+  const noteIdDisplay = document.createElement('p');
+  noteIdDisplay.className = 'note-encryption-note-id';
+  noteIdDisplay.textContent = `Note ID: ${note.id}`;
+
   const keyRow = document.createElement('div');
   keyRow.className = 'note-encryption-key-row';
 
@@ -236,7 +240,13 @@ export function renderNote(note) {
   });
 
   dialogActions.append(encryptButton, decryptButton, cancelButton);
-  encryptionDialog.append(dialogTitle, keyRow, encryptionStatus, dialogActions);
+  encryptionDialog.append(
+    dialogTitle,
+    noteIdDisplay,
+    keyRow,
+    encryptionStatus,
+    dialogActions,
+  );
 
   encryptionButton.addEventListener('click', () => {
     encryptionDialog.showModal();

@@ -2,13 +2,13 @@
 
 ## What this does
 kx38e is basically a cross-device clipboardmanager: type on your laptop and copy on your mobile.
-It supports managing text notes on a webpage
+It allows you to manage text notes on a webpage.
+It could eliminate dependency on web.whatsapp, desktop whatsapp, desktop Signal.
 - FastAPI and sqlite backend
 - Javascript, html, css
 - authentication based on email, username, password
 - Tested with python 3.12 and 3.14
 - For self-hosting
-It could eliminate dependency on web.whatsapp, desktop whatsapp, desktop Signal.
 
 ## Other features
 - Show my ip and other details as they appear to apache

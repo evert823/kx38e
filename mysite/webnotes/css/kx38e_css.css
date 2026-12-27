@@ -34,6 +34,10 @@
   resize: vertical;
 }
 
+.visitor-details-link {
+  margin-left: 0.5rem;
+}
+
 .notes-toolbar {
   display: flex;
   align-items: center;
@@ -115,6 +119,12 @@
 
 .note-encryption-key-label {
   display: block;
+}
+
+.note-encryption-note-id {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
 }
 
 .note-encryption-input-wrapper {
