@@ -12,7 +12,12 @@ async function loadMetrics() {
     });
 
     if (!response.ok) {
-      throw new Error(`Could not load metrics (HTTP ${response.status}).`);
+      const errorData = await response.json().catch(() => null);
+      const message = typeof errorData?.detail === 'string'
+        ? errorData.detail
+        : `Could not load metrics (HTTP ${response.status}).`;
+
+      throw new Error(message);
     }
 
     const data = await response.json();
@@ -20,7 +25,7 @@ async function loadMetrics() {
   } catch (error) {
     console.error('Could not load metrics:', error);
     output.value = error instanceof Error
-      ? `Could not load metrics: ${error.message}`
+      ? error.message
       : 'Could not load metrics.';
   }
 }
