@@ -223,11 +223,11 @@ async def login(
     # create JWT access token and set session cookie (HttpOnly)
     # read access token lifetime (seconds) from .env, fallback to 3600
     expires_seconds = int(os.getenv("ACCESS_TOKEN_SECONDS", "3600"))
-    # safety bounds: at least 60s, at most 30 days
+    # safety bounds:
     if expires_seconds < 120:
         expires_seconds = 120
-    if expires_seconds > 60 * 24:
-        expires_seconds = 60 * 24
+    if expires_seconds > 3600 * 24:
+        expires_seconds = 3600 * 24
     token = create_access_token(userid=user.id, expires_delta=timedelta(seconds=expires_seconds))
 
     # record server-side session token (jti) so we can revoke/validate it
