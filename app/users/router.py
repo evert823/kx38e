@@ -1,3 +1,5 @@
+import json
+
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, status, Response
 from sqlalchemy import select, or_, func, update
@@ -15,12 +17,37 @@ from app.users.auth import create_access_token, decode_token_payload
 load_dotenv()
 
 from app.users.db import get_async_session
-from app.users.models import User, Token
+from app.users.models import User, Token, SecurityEvent
+from app.services.visitor_details_service import get_visitor_details
 from app.users.schemas import UserRead, RegisterRequest, LoginRequest
 from app.users.schemas import ResetPasswordRequest1, ResetPasswordRequest2, ChangeUsernameRequest, DeleteAccountRequest
 from app.users.mailer import send_confirmation_email, send_simple_email
 
 router = APIRouter()
+
+async def _record_failed_login(
+    session: AsyncSession,
+    request: Request,
+    target_user: Optional[str],
+    recorded_security_event_type: str,
+) -> None:
+    visitor = get_visitor_details(request)
+    details = {
+        "source_user_agent": visitor["user_agent"],
+        "source_ip": visitor["ip"],
+    }
+
+    target = (target_user or "").strip()
+    if target:
+        details["target_user"] = target
+
+    session.add(
+        SecurityEvent(
+            security_event_type=recorded_security_event_type,
+            security_event_details=json.dumps(details),
+        )
+    )
+    await session.commit()
 
 AUTH_COOKIE_NAME = "kx38e_access_token"
 
@@ -187,6 +214,7 @@ async def confirm_registration(
 
 @router.post("/login", response_model=UserRead)
 async def login(
+    request: Request,
     body: LoginRequest,
     response: Response,
     session: AsyncSession = Depends(get_async_session),
@@ -209,10 +237,16 @@ async def login(
     )
     user = result.scalar_one_or_none()
     if not user or not user.is_active or not user.is_verified:
+        await _record_failed_login(session, request,
+                                   body.username_or_email,
+                                   recorded_security_event_type="login_invalid_user")
         raise HTTPException(status_code=401, detail="invalid credentials")
 
     # verify: body.password is the client-side hash; server stored a slow hash
     if not verify_password(body.password, user.hashed_password):
+        await _record_failed_login(session, request,
+                                   body.username_or_email,
+                                   recorded_security_event_type="login_invalid_password")
         raise HTTPException(status_code=401, detail="invalid credentials")
 
     # record last login time
