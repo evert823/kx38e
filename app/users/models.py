@@ -1,5 +1,5 @@
 from uuid import uuid4
-from sqlalchemy import Column, String, DateTime, Boolean, ForeignKey, func
+from sqlalchemy import Column, String, DateTime, Boolean, ForeignKey, func, Text
 from app.users.db import Base
 
 class User(Base):
@@ -38,3 +38,22 @@ class Token(Base):
 
     def __repr__(self) -> str:
         return f"<Token id={self.id} user_id={self.user_id} type={self.token_type}>"
+
+class SecurityEvent(Base):
+    """
+    Capture security events - failed login attempts to start with
+    """
+    __tablename__ = "security_events"
+
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    security_event_type = Column(String(50), nullable=False, index=True)
+    security_event_details = Column(Text, nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+        index=True,
+    )
+
+    def __repr__(self) -> str:
+        return f"<SecurityEvent id={self.id} type={self.security_event_type}>"
