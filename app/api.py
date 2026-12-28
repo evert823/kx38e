@@ -6,13 +6,16 @@ from app.models.request.userid_input import UserIDInput
 from app.models.request.delete_note_request import DeleteNoteRequest
 from app.models.request.update_note_request import UpdateNoteRequest
 from app.models.response.visitor_details_response import VisitorDetailsResponse
+from app.models.response.metrics_response import MetricsResponse
 from app.services.manage_notes_service import (
     fetch_existing_notes,
     delete_user_note,
     update_user_note,
     insert_user_note,
 )
+from app.services.metrics_service import get_metrics
 from app.users.router import get_current_user
+from app.users.db import get_async_session
 from app.services.visitor_details_service import get_visitor_details
 
 router = APIRouter()
@@ -81,3 +84,14 @@ async def get_visitordetails(request: Request):
     if details["ip"] is None:
         raise HTTPException(status_code=503, detail="Visitor IP is unavailable")
     return details
+
+@router.get("/metrics", response_model=MetricsResponse)
+async def metrics(
+    current_user=Depends(get_current_user),
+    users_session: AsyncSession = Depends(get_async_session),
+    notes_session: AsyncSession = Depends(get_notes_session),
+):
+    if current_user is None:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+
+    return await get_metrics(users_session, notes_session)
