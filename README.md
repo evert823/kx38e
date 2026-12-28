@@ -28,3 +28,6 @@ When relying on this feature, the user should be aware that:
 - Notes are stored as plaintext, unless explicitly encrypted AND explicitly saved after encrypting
 - The user must remember the encryption pass key per note
 - A page refresh re-orders the notes with last-updated on top
+
+## Terms of use
+GNU General Public License version 3
