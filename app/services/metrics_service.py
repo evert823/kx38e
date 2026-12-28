@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.response.metrics_response import MetricsResponse
 from app.models.user_note import UserNote
-from app.users.models import Token, User
+from app.users.models import Token, User, SecurityEvent
 
 
 async def get_metrics(
@@ -38,9 +38,29 @@ async def get_metrics(
         )
     ).scalar_one()
 
+    failed_login_attempt_count = (
+        await users_session.execute(
+            select(func.count())
+            .select_from(SecurityEvent)
+            .where(
+                SecurityEvent.security_event_type.in_(
+                    ("login_invalid_user", "login_invalid_password")
+                )
+            )
+        )
+    ).scalar_one()
+
+    security_event_count = (
+        await users_session.execute(
+            select(func.count()).select_from(SecurityEvent)
+        )
+    ).scalar_one()
+
     return MetricsResponse(
         inactive_user_count=inactive_user_count,
         active_user_count=active_user_count,
         token_count=token_count,
         note_count=note_count,
+        failed_login_attempt_count=failed_login_attempt_count,
+        security_event_count=security_event_count,
     )
