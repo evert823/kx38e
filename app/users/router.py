@@ -138,15 +138,14 @@ async def register(
     loop = asyncio.get_running_loop()
     sent, err = await loop.run_in_executor(None, send_confirmation_email, body.email, confirm_url, expires_at.isoformat())
 
-    # If SMTP not configured or failed, log/return dev link for testing
     if not sent:
         # for dev: print link to console
-        print(f"[DEV] registration confirm link for {body.email}: {confirm_url} (send_error={err})")
+        #print(f"[DEV] registration confirm link for {body.email}: {confirm_url} (send_error={err})")
+        print(f"[ERROR] registration email send failed for {body.email}: {err}")
 
     return {
         "status": "created",
         "email_sent": sent,
-        "confirm_url_for_dev": None if sent else confirm_url
     }
 
 @router.get("/confirm")

@@ -39,15 +39,9 @@ export function initRegister(ids = {}) {
       const data = contentType.includes('application/json') ? await res.json().catch(() => null) : await res.text().catch(() => null);
 
       if (res.status === 201) {
-        msg.textContent = 'Account created. Check your email for a confirmation link.';
-        if (data && data.confirm_url_for_dev) {
-          const a = document.createElement('a');
-          a.href = data.confirm_url_for_dev;
-          a.textContent = 'Dev confirmation link';
-          a.target = '_blank';
-          msg.appendChild(document.createElement('br'));
-          msg.appendChild(a);
-        }
+        msg.textContent = data?.email_sent
+          ? 'Account created. Check your email for a confirmation link.'
+          : 'Account created, but the confirmation email could not be sent. Please contact support.';
         form.reset();
       } else {
         const err = data && (data.detail || data.error) ? (data.detail || data.error) : (typeof data === 'string' ? data : JSON.stringify(data));
